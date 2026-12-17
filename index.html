@@ -1,169 +1,787 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>Emin ❤️ İdil</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
-      overflow-x: hidden;
-      text-align: center;
-      color: #fff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emin ❤️ İdil</title>
 
-    h1 {
-      margin-top: 30px;
-      font-size: 40px;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
-    h2 {
-      margin-top: 10px;
-      font-weight: normal;
-      font-size: 18px;
-    }
+:root {
+  --pink: #f4a9c5;
+  --soft-pink: #ffd4e3;
+  --gold: #d9bd91;
+  --dark: #080911;
+}
 
-    .container {
-      margin-top: 30px;
-    }
+* { box-sizing: border-box; }
 
-    .counter {
-      background: rgba(255,255,255,0.2);
-      margin: 15px auto;
-      padding: 15px;
-      border-radius: 15px;
-      width: 300px;
-      backdrop-filter: blur(10px);
-    }
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  text-align: center;
+  color: white;
+  overflow-x: hidden;
+}
 
-    .counter h3 {
-      margin: 0;
-      font-size: 16px;
-    }
+h1 {
+  margin: 30px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 600;
+  color: white;
+}
 
-    .number {
-      font-size: 28px;
-      margin-top: 5px;
-      font-weight: bold;
-    }
+h2 {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
 
-    .note {
-      font-size: 12px;
-      opacity: 0.8;
-      margin-top: 5px;
-    }
+.container { margin-top: 28px; padding-bottom: 35px; }
 
-    /* Kalpler */
-    .heart {
-      position: fixed;
-      top: -10px;
-      font-size: 20px;
-      animation: fall linear infinite;
-      color: #ff4d88;
-    }
+.counter {
+  background: rgba(255,255,255,0.22);
+  margin: 13px auto;
+  padding: 16px;
+  border-radius: 17px;
+  width: min(330px, 90%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(130,50,80,0.08);
+}
 
-    @keyframes fall {
-      to {
-        transform: translateY(110vh);
-      }
-    }
-  </style>
+.counter h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.number { font-size: 29px; margin-top: 7px; font-weight: 600; }
+.note { font-size: 11px; opacity: 0.8; margin-top: 5px; }
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 18px;
+  animation: fall linear forwards;
+  color: #ff4d88;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.open-world {
+  display: block;
+  margin: 30px auto 45px;
+  padding: 16px 27px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 40px;
+  color: white;
+  background: linear-gradient(135deg,#d95d91,#a83e75);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px rgba(150,40,90,.2);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-world:active { transform: scale(.96); }
+
+/* DÜNYA EKRANI */
+
+#worldScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 45%, #17203a 0%, #090d1d 48%, #03040a 100%);
+}
+
+#worldScreen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 100%, transparent),
+    radial-gradient(1px 1px at 80% 15%, white 100%, transparent),
+    radial-gradient(2px 2px at 65% 70%, #f8cddd 100%, transparent),
+    radial-gradient(1px 1px at 25% 80%, white 100%, transparent),
+    radial-gradient(1px 1px at 90% 55%, white 100%, transparent),
+    radial-gradient(1px 1px at 45% 35%, white 100%, transparent);
+  background-size: 240px 220px;
+}
+
+.world-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  padding: 25px 15px 10px;
+  pointer-events: none;
+}
+
+.world-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(29px, 7vw, 42px);
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #f9dce8;
+  text-shadow: 0 0 25px rgba(244,169,197,.25);
+}
+
+.world-subtitle {
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #aab5d0;
+  text-transform: uppercase;
+}
+
+#globeArea {
+  position: absolute;
+  inset: 95px 0 115px;
+  z-index: 2;
+  touch-action: none;
+}
+
+#globeViz {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#globeViz:active { cursor: grabbing; }
+
+/* DÜNYA ÜZERİNDEKİ ÇOK DİLLİ YAZILAR */
+
+.globe-label {
+  color: #ffe1ed;
+  font-family: Arial, "Noto Sans Hebrew", "Noto Sans Arabic",
+               "Noto Sans CJK JP", "Noto Sans CJK SC", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-align: center;
+  direction: auto;
+  unicode-bidi: plaintext;
+  text-shadow:
+    0 0 4px rgba(0,0,0,.95),
+    0 0 9px rgba(244,169,197,.75);
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 3px 5px;
+  border-radius: 6px;
+  transition: color .2s, text-shadow .2s;
+}
+
+.globe-label:active {
+  color: white;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 15px #f4a9c5;
+}
+
+.world-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 6;
+  padding: 10px 15px 24px;
+  background: linear-gradient(transparent, rgba(3,5,15,.88) 35%);
+}
+
+.world-hint {
+  color: #aab5d0;
+  font-size: 11px;
+  letter-spacing: .7px;
+  margin: 0 0 13px;
+}
+
+.world-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.world-btn {
+  border: 1px solid rgba(244,169,197,.45);
+  border-radius: 30px;
+  padding: 11px 17px;
+  color: #f9dce8;
+  background: rgba(255,255,255,.07);
+  font-size: 11px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.world-btn.special {
+  background: linear-gradient(135deg,#bd638d,#75456f);
+  border-color: transparent;
+  color: white;
+}
+
+#backButton {
+  position: absolute;
+  z-index: 10;
+  top: 17px;
+  left: 15px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+  color: white;
+  border-radius: 25px;
+  padding: 9px 14px;
+  font-size: 11px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+#messageCard {
+  display: none;
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: min(340px, 88%);
+  padding: 27px 22px;
+  border: 1px solid rgba(244,169,197,.35);
+  border-radius: 22px;
+  background: rgba(12,15,32,.94);
+  box-shadow: 0 15px 60px rgba(0,0,0,.55), 0 0 35px rgba(244,169,197,.12);
+  backdrop-filter: blur(18px);
+  animation: appear .45s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translate(-50%,-45%) scale(.94); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+
+#messageCountry {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+#messagePhrase {
+  margin: 15px 0 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  line-height: 1.15;
+  color: #ffe0ec;
+  direction: auto;
+  unicode-bidi: plaintext;
+}
+
+#messageLanguage {
+  color: #aab5d0;
+  font-size: 12px;
+}
+
+.close-message {
+  margin-top: 20px;
+  border: 1px solid rgba(244,169,197,.4);
+  border-radius: 25px;
+  background: transparent;
+  color: #f9dce8;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+
+#turkeyMessage {
+  display: none;
+  position: absolute;
+  z-index: 11;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: min(340px, 88%);
+  padding: 28px 22px;
+  border: 1px solid rgba(244,169,197,.4);
+  border-radius: 22px;
+  background: rgba(12,15,32,.95);
+  box-shadow: 0 15px 60px rgba(0,0,0,.55);
+}
+
+#turkeyMessage .big-heart {
+  font-size: 31px;
+  margin-bottom: 12px;
+}
+
+#turkeyMessage p {
+  font-family: 'Cormorant Garamond', serif;
+  color: #ffe0ec;
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+#turkeyMessage small {
+  display: block;
+  color: #aab5d0;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+#loading {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #d7c4dc;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#loadError {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 85%;
+  color: #ffd4e3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-height: 650px) {
+  #globeArea { inset: 75px 0 100px; }
+  .world-header { padding-top: 15px; }
+  .world-title { font-size: 29px; }
+  .world-footer { padding-bottom: 12px; }
+}
+</style>
 </head>
+
 <body>
 
-  <h1>Emin 💗 İdil</h1>
-  <h2>Bize özel tarihler</h2>
+<h1>Emin 💗 İdil</h1>
+<h2>Bize özel tarihler</h2>
 
-  <div class="container">
+<div class="container">
 
-    <div class="counter">
-      <h3>💑 Sevgili olduğumuzdan beri</h3>
-      <div class="number" id="loveDays"></div>
-      <div class="note">01.01.2026</div>
-    </div>
-
-    <div class="counter">
-      <h3>🤝 Tanıştığımızdan beri</h3>
-      <div class="number" id="meetDays"></div>
-      <div class="note">15.11.2025</div>
-    </div>
-
-    <div class="counter">
-      <h3>👀 Seni ilk gördüğümden beri</h3>
-      <div class="number" id="firstSeeDays"></div>
-      <div class="note">12.11.2025</div>
-    </div>
-
-    <div class="counter">
-      <h3>💘 İlk buluşmamızdan beri</h3>
-      <div class="number" id="dateDays"></div>
-      <div class="note">09.01.2026</div>
-    </div>
-
-    <div class="counter">
-      <h3>🎂 İdil'in doğum gününe kalan</h3>
-      <div class="number" id="idilBday"></div>
-      <div class="note">26 Ekim (geri sayım)</div>
-    </div>
-
-    <div class="counter">
-      <h3>🎂 Emin'in doğum gününe kalan</h3>
-      <div class="number" id="eminBday"></div>
-      <div class="note">10 Ağustos (geri sayım)</div>
-    </div>
-
+  <div class="counter">
+    <h3>💑 Sevgili olduğumuzdan beri</h3>
+    <div class="number" id="loveDays"></div>
+    <div class="note">01.01.2026</div>
   </div>
 
+  <div class="counter">
+    <h3>🤝 Tanıştığımızdan beri</h3>
+    <div class="number" id="meetDays"></div>
+    <div class="note">15.11.2025</div>
+  </div>
+
+  <div class="counter">
+    <h3>👀 Seni ilk gördüğümden beri</h3>
+    <div class="number" id="firstSeeDays"></div>
+    <div class="note">12.11.2025</div>
+  </div>
+
+  <div class="counter">
+    <h3>💘 İlk buluşmamızdan beri</h3>
+    <div class="number" id="dateDays"></div>
+    <div class="note">09.01.2026</div>
+  </div>
+
+  <div class="counter">
+    <h3>🎂 İdil'in doğum gününe kalan</h3>
+    <div class="number" id="idilBday"></div>
+    <div class="note">26 Ekim (geri sayım)</div>
+  </div>
+
+  <div class="counter">
+    <h3>🎂 Emin'in doğum gününe kalan</h3>
+    <div class="number" id="eminBday"></div>
+    <div class="note">10 Ağustos (geri sayım)</div>
+  </div>
+
+</div>
+
+<button class="open-world" onclick="openWorld()">
+  🌍 Dünyanın Her Yerinde Seni Seviyorum
+</button>
+
+<!-- DÜNYA EKRANI -->
+
+<div id="worldScreen">
+
+  <button id="backButton" onclick="closeWorld()">← Geri dön</button>
+
+  <div class="world-header">
+    <h1 class="world-title">A World Full of Love</h1>
+    <div class="world-subtitle">Dünyanın her dilinde, sana</div>
+  </div>
+
+  <div id="globeArea">
+    <div id="loading">DÜNYA HAZIRLANIYOR...</div>
+    <div id="globeViz"></div>
+    <div id="loadError">
+      Dünya yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenilemeyi dene.
+    </div>
+  </div>
+
+  <div id="messageCard">
+    <div id="messageCountry"></div>
+    <div id="messagePhrase"></div>
+    <div id="messageLanguage"></div>
+    <button class="close-message" onclick="closeMessage()">Kapat</button>
+  </div>
+
+  <div id="turkeyMessage">
+    <div class="big-heart">❤️</div>
+    <p>Benim dünyamın merkezi sensin İdil.</p>
+    <small>Ve o dünyanın en güzel yeri senin yanın.</small>
+    <button class="close-message" onclick="closeTurkeyMessage()">Kapat</button>
+  </div>
+
+  <div class="world-footer">
+    <p class="world-hint">Dünyayı parmağınla döndür · Yakınlaştır · Bir dile dokun</p>
+    <div class="world-buttons">
+      <button class="world-btn" onclick="resetGlobe()">🌐 Dünyayı keşfet</button>
+      <button class="world-btn special" onclick="focusTurkey()">❤️ Benim dünyam</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Globe.gl kütüphanesi -->
+<script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+
 <script>
-function daysSince(dateString) {
+/* TARİH SAYACLARI */
+
+function daysSince(year, month, day) {
   const now = new Date();
-  const past = new Date(dateString);
-  const diff = now - past;
-  return Math.floor(diff / (1000 * 60 * 60 * 24));
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const past = new Date(year, month - 1, day);
+  return Math.floor((today - past) / 86400000);
 }
 
 function daysUntil(month, day) {
   const now = new Date();
-  let year = now.getFullYear();
-  let target = new Date(year, month - 1, day);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let target = new Date(now.getFullYear(), month - 1, day);
 
-  if (target < now) {
-    target = new Date(year + 1, month - 1, day);
+  if (target < today) {
+    target = new Date(now.getFullYear() + 1, month - 1, day);
   }
 
-  const diff = target - now;
-  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+  return Math.round((target - today) / 86400000);
 }
 
 function updateCounters() {
-  document.getElementById("loveDays").innerText = daysSince("2026-01-01") + " gün";
-  document.getElementById("meetDays").innerText = daysSince("2025-11-15") + " gün";
-  document.getElementById("firstSeeDays").innerText = daysSince("2025-11-12") + " gün";
-  document.getElementById("dateDays").innerText = daysSince("2026-01-09") + " gün";
+  document.getElementById("loveDays").innerText =
+    daysSince(2026, 1, 1) + " gün";
 
-  document.getElementById("idilBday").innerText = daysUntil(10, 26) + " gün";
-  document.getElementById("eminBday").innerText = daysUntil(8, 10) + " gün";
+  document.getElementById("meetDays").innerText =
+    daysSince(2025, 11, 15) + " gün";
+
+  document.getElementById("firstSeeDays").innerText =
+    daysSince(2025, 11, 12) + " gün";
+
+  document.getElementById("dateDays").innerText =
+    daysSince(2026, 1, 9) + " gün";
+
+  document.getElementById("idilBday").innerText =
+    daysUntil(10, 26) + " gün";
+
+  document.getElementById("eminBday").innerText =
+    daysUntil(8, 10) + " gün";
 }
 
 updateCounters();
-setInterval(updateCounters, 1000);
+setInterval(updateCounters, 60000);
 
-/* Kalp üret */
+
+/* DÜŞEN KALPLER */
+
 function createHeart() {
   const heart = document.createElement("div");
-  heart.classList.add("heart");
-  heart.innerText = "💗";
+  heart.className = "heart";
+  heart.textContent = "💗";
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
   document.body.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 8000);
+  setTimeout(() => heart.remove(), 9000);
 }
 
-setInterval(createHeart, 300);
+setInterval(createHeart, 450);
+
+
+/* ÜLKELER VE DİLLER */
+
+const countries = [
+  { country:"Türkiye", language:"Türkçe", phrase:"Seni seviyorum", lat:39, lng:35 },
+  { country:"United States", language:"İngilizce", phrase:"I love you", lat:39, lng:-98 },
+  { country:"United Kingdom", language:"İngilizce", phrase:"I love you", lat:54, lng:-2 },
+  { country:"Canada", language:"İngilizce / Fransızca", phrase:"I love you", lat:56, lng:-106 },
+  { country:"France", language:"Fransızca", phrase:"Je t’aime", lat:46, lng:2 },
+  { country:"Spain", language:"İspanyolca", phrase:"Te quiero", lat:40, lng:-4 },
+  { country:"Italy", language:"İtalyanca", phrase:"Ti amo", lat:42, lng:12 },
+  { country:"Germany", language:"Almanca", phrase:"Ich liebe dich", lat:51, lng:10 },
+  { country:"Portugal", language:"Portekizce", phrase:"Amo-te", lat:39.5, lng:-8 },
+  { country:"Brazil", language:"Portekizce", phrase:"Eu te amo", lat:-10, lng:-52 },
+  { country:"Argentina", language:"İspanyolca", phrase:"Te amo", lat:-38, lng:-64 },
+  { country:"Mexico", language:"İspanyolca", phrase:"Te quiero", lat:23, lng:-102 },
+  { country:"Russia", language:"Rusça", phrase:"Я тебя люблю", lat:60, lng:90 },
+  { country:"Ukraine", language:"Ukraynaca", phrase:"Я тебе кохаю", lat:49, lng:32 },
+  { country:"Poland", language:"Lehçe", phrase:"Kocham cię", lat:52, lng:19 },
+  { country:"Netherlands", language:"Felemenkçe", phrase:"Ik hou van jou", lat:52, lng:5 },
+  { country:"Belgium", language:"Felemenkçe / Fransızca", phrase:"Ik hou van jou", lat:50.5, lng:4.5 },
+  { country:"Greece", language:"Yunanca", phrase:"Σ’ αγαπώ", lat:39, lng:22 },
+  { country:"Sweden", language:"İsveççe", phrase:"Jag älskar dig", lat:60, lng:15 },
+  { country:"Norway", language:"Norveççe", phrase:"Jeg elsker deg", lat:62, lng:10 },
+  { country:"Denmark", language:"Danca", phrase:"Jeg elsker dig", lat:56, lng:10 },
+  { country:"Finland", language:"Fince", phrase:"Rakastan sinua", lat:64, lng:26 },
+  { country:"Iceland", language:"İzlandaca", phrase:"Ég elska þig", lat:65, lng:-18 },
+  { country:"Ireland", language:"İrlandaca", phrase:"Tá grá agam duit", lat:53, lng:-8 },
+  { country:"Romania", language:"Romence", phrase:"Te iubesc", lat:46, lng:25 },
+  { country:"Hungary", language:"Macarca", phrase:"Szeretlek", lat:47, lng:19 },
+  { country:"Czechia", language:"Çekçe", phrase:"Miluji tě", lat:49.8, lng:15.5 },
+  { country:"Croatia", language:"Hırvatça", phrase:"Volim te", lat:45, lng:16 },
+  { country:"Serbia", language:"Sırpça", phrase:"Волим те", lat:44, lng:21 },
+  { country:"Bulgaria", language:"Bulgarca", phrase:"Обичам те", lat:42.7, lng:25.5 },
+  { country:"Japan", language:"Japonca", phrase:"愛してる", lat:36, lng:138 },
+  { country:"South Korea", language:"Korece", phrase:"사랑해", lat:36, lng:128 },
+  { country:"China", language:"Çince", phrase:"我爱你", lat:35, lng:103 },
+  { country:"India", language:"Hintçe", phrase:"मैं तुमसे प्यार करता हूँ", lat:22, lng:79 },
+  { country:"Pakistan", language:"Urduca", phrase:"میں تم سے محبت کرتا ہوں", lat:30, lng:70 },
+  { country:"Thailand", language:"Tayca", phrase:"ฉันรักคุณ", lat:15, lng:101 },
+  { country:"Vietnam", language:"Vietnamca", phrase:"Anh yêu em", lat:16, lng:108 },
+  { country:"Indonesia", language:"Endonezce", phrase:"Aku cinta kamu", lat:-2, lng:118 },
+  { country:"Philippines", language:"Filipince", phrase:"Mahal kita", lat:12, lng:122 },
+  { country:"Malaysia", language:"Malayca", phrase:"Saya cintakan awak", lat:4, lng:102 },
+  { country:"Saudi Arabia", language:"Arapça", phrase:"أحبك", lat:24, lng:45 },
+  { country:"Egypt", language:"Arapça", phrase:"بحبك", lat:26, lng:30 },
+  { country:"Morocco", language:"Arapça", phrase:"كنبغيك", lat:31, lng:-7 },
+  { country:"South Africa", language:"Zulu / İngilizce", phrase:"I love you", lat:-29, lng:24 },
+  { country:"Kenya", language:"Svahili", phrase:"Nakupenda", lat:0, lng:38 },
+  { country:"Nigeria", language:"İngilizce", phrase:"I love you", lat:9, lng:8 },
+  { country:"Australia", language:"İngilizce", phrase:"I love you", lat:-25, lng:133 },
+  { country:"New Zealand", language:"Maorice", phrase:"Aroha ahau ki a koe", lat:-41, lng:174 },
+  { country:"Chile", language:"İspanyolca", phrase:"Te amo", lat:-30, lng:-71 },
+  { country:"Peru", language:"İspanyolca", phrase:"Te quiero", lat:-9, lng:-75 },
+  { country:"Colombia", language:"İspanyolca", phrase:"Te amo", lat:4, lng:-73 },
+  { country:"Switzerland", language:"Almanca / Fransızca", phrase:"Ich liebe dich", lat:47, lng:8 },
+  { country:"Austria", language:"Almanca", phrase:"Ich liebe dich", lat:47.5, lng:14 },
+  { country:"Israel", language:"İbranice", phrase:"אני אוהב אותך", lat:31.5, lng:34.8 },
+  { country:"Georgia", language:"Gürcüce", phrase:"მიყვარხარ", lat:42, lng:43.5 },
+  { country:"Armenia", language:"Ermenice", phrase:"Ես քեզ սիրում եմ", lat:40, lng:45 }
+];
+
+
+/* KÜREYİ OLUŞTUR */
+
+let globe = null;
+let globeReady = false;
+
+function openWorld() {
+  document.getElementById("worldScreen").style.display = "block";
+  document.body.style.overflow = "hidden";
+
+  if (!globeReady) {
+    if (typeof Globe === "undefined") {
+      showLoadError();
+      return;
+    }
+    createGlobe();
+  } else {
+    setTimeout(resizeGlobe, 150);
+  }
+}
+
+function closeWorld() {
+  document.getElementById("worldScreen").style.display = "none";
+  document.body.style.overflow = "";
+  closeMessage();
+  closeTurkeyMessage();
+
+  if (globe && globe.controls()) {
+    globe.controls().autoRotate = true;
+  }
+}
+
+function showLoadError() {
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("loadError").style.display = "block";
+}
+
+/* SAĞDAN SOLA YAZILAN DİLLERİ ALGILA */
+
+function isRightToLeft(text) {
+  return /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text);
+}
+
+/* DÜNYA ÜZERİNDE KARAKTER DESTEKLİ ETİKET OLUŞTUR */
+
+function createCountryLabel(country) {
+  const label = document.createElement("div");
+
+  label.className = "globe-label";
+  label.textContent = country.phrase;
+
+  if (isRightToLeft(country.phrase)) {
+    label.setAttribute("dir", "rtl");
+  } else {
+    label.setAttribute("dir", "ltr");
+  }
+
+  label.setAttribute("aria-label",
+    country.country + " - " + country.language + " - " + country.phrase
+  );
+
+  label.addEventListener("click", function(event) {
+    event.stopPropagation();
+    showCountryMessage(country);
+  });
+
+  return label;
+}
+
+function createGlobe() {
+  const element = document.getElementById("globeViz");
+
+  try {
+    globe = new Globe(element, {
+      animateIn: true,
+      waitForGlobeReady: true
+    })
+    .width(element.clientWidth)
+    .height(element.clientHeight)
+    .backgroundColor("rgba(0,0,0,0)")
+    .globeImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg")
+    .backgroundImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png")
+    .showAtmosphere(true)
+    .atmosphereColor("#a6b9ff")
+    .atmosphereAltitude(0.18)
+
+    /* Eski 3D yazılar yerine HTML etiketleri */
+    .htmlElementsData(countries)
+    .htmlLat(d => d.lat)
+    .htmlLng(d => d.lng)
+    .htmlAltitude(0.018)
+    .htmlElement(d => createCountryLabel(d));
+
+    globeReady = true;
+
+    const controls = globe.controls();
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.32;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 125;
+    controls.maxDistance = 450;
+
+    globe.pointOfView({ lat: 20, lng: 10, altitude: 2.3 }, 0);
+
+    document.getElementById("loading").style.display = "none";
+
+    setTimeout(resizeGlobe, 250);
+
+  } catch (error) {
+    console.error("Globe oluşturma hatası:", error);
+    showLoadError();
+  }
+}
+
+function resizeGlobe() {
+  if (!globe) return;
+
+  const element = document.getElementById("globeViz");
+  if (!element) return;
+
+  globe.width(element.clientWidth);
+  globe.height(element.clientHeight);
+}
+
+window.addEventListener("resize", resizeGlobe);
+
+
+/* ÜLKEYE DOKUNUNCA MESAJ */
+
+function showCountryMessage(item) {
+  document.getElementById("turkeyMessage").style.display = "none";
+
+  document.getElementById("messageCountry").textContent = item.country;
+  document.getElementById("messagePhrase").textContent = item.phrase;
+  document.getElementById("messagePhrase").setAttribute(
+    "dir",
+    isRightToLeft(item.phrase) ? "rtl" : "ltr"
+  );
+  document.getElementById("messageLanguage").textContent = item.language;
+
+  document.getElementById("messageCard").style.display = "block";
+
+  if (globe && globe.controls()) {
+    globe.controls().autoRotate = false;
+  }
+}
+
+function closeMessage() {
+  document.getElementById("messageCard").style.display = "none";
+}
+
+
+/* TÜRKİYE'YE ODAKLAN */
+
+function focusTurkey() {
+  closeMessage();
+  closeTurkeyMessage();
+
+  if (!globe) return;
+
+  globe.controls().autoRotate = false;
+  globe.pointOfView({
+    lat: 39,
+    lng: 35,
+    altitude: 1.55
+  }, 1800);
+
+  setTimeout(() => {
+    document.getElementById("turkeyMessage").style.display = "block";
+  }, 1900);
+}
+
+function closeTurkeyMessage() {
+  document.getElementById("turkeyMessage").style.display = "none";
+}
+
+
+/* DÜNYAYI BAŞA AL */
+
+function resetGlobe() {
+  closeMessage();
+  closeTurkeyMessage();
+
+  if (!globe) return;
+
+  globe.controls().autoRotate = true;
+  globe.pointOfView({
+    lat: 20,
+    lng: 10,
+    altitude: 2.3
+  }, 1200);
+}
 </script>
 
 </body>
